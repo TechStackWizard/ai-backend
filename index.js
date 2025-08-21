@@ -8,13 +8,13 @@ import UserChats from './model/userChats.js';
 import { clerkMiddleware, requireAuth } from '@clerk/express'
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 dotenv.config();
 
 
 app.use(cors({
-    origin: process.env.CLIENT_URL,
+    origin: "https://ask-to-know-ai-wrfr.vercel.app",
     credentials: true
 }))
 
