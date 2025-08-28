@@ -14,7 +14,7 @@ dotenv.config();
 
 
 app.use(cors({
-    origin: "https://ask-to-know-ai-wrfr.vercel.app",
+    origin: process.env.CLIENT_URL,
     credentials: true
 }))
 
@@ -89,6 +89,7 @@ app.post('/api/chats', legacyRequireAuth, async (req, res) => {
                 }]
             });
             await newUserChat.save();
+            return res.status(200).send(newChat._id);
         }
         // IF EXISTS, ADD THE NEW CHAT TO THE USERCHAT
         else {
@@ -163,10 +164,11 @@ app.put('/api/chat/:id', legacyRequireAuth, async (req, res) => {
     }
 })
 
-// app.use((err, req, res, next) => {
-//     console.log("Error:", err);
-//     res.status(500).send("Unathorized request");
-// })
+app.use((err, req, res, next) => {
+    console.error("Unhandled Error:", err);
+    res.status(500).json({ error: "Something went wrong, please try again." });
+});
+
 
 app.listen(PORT, () => {
     connect();
